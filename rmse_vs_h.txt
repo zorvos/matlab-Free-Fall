@@ -1,0 +1,16 @@
+Zašto je model kontinualan RMSE vs. h?
+
+Model RMSE vs. h (gde je h broj iteracija, korak, ili parametar aproksimacije) izgleda kontinualan iz dva glavna razloga:
+
+1. Matematički razlog
+- RMSE (Root Mean Square Error) zavisi od kontinuiranih veličina: odstupanja između modela i podataka.
+- Iako su podaci često diskretni (eksperimentalni uzorci, vremenske tačke), sama funkcija greške se može posmatrati kao glatka funkcija parametara modela.
+- Ako menjamo h u malim koracima (npr. dužina memorije, frakcionalni red diferenciranja, regularizacioni faktor), onda je i RMSE promena glatka → dobijamo kontinurani izgled grafa.
+
+2. Numerički razlog
+- Iterativni algoritmi za fitovanje (npr. optimizacija frakcionalnog modela) računaju grešku posle svake iteracije.
+- Pošto su koraci optimizacije mali i zavise od gradijenta ili relaksacije, vrednosti RMSE se postepeno menjaju bez skokova.
+- Ovo čini krivu monotono opadajućom ili glatkom, tj. izgleda kontinualno iako se računa diskretno.
+
+Ukratko:
+RMSE vs. h deluje kontinualan jer je u osnovi funkcija glatka u parametrima modela, a diskretizacija je dovoljno fina da grafikon podseća na pravu krivu umesto na tačkasti niz.
